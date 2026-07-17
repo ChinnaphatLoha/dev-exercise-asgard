@@ -89,4 +89,11 @@ class EmployeeControllerTest {
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.message").value("Employee not found"));
     }
+
+    @Test
+    void shouldReturn400WhenEmployeeIdIsInvalid() throws Exception {
+        mockMvc.perform(get("/api/employees/asgard"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("Invalid request parameter"));
+    }
 }
